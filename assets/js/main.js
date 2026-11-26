@@ -33,15 +33,17 @@
     // Menu elements and responsive settings
     const header = document.getElementById('main-header');
     const burger = document.getElementById('burger-menu');
+    const menuLabel = burger?.querySelector('.visually-hidden');
     const navigation = document.getElementById('nav-links');
     const desktop = window.matchMedia('(min-width: 64rem)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // Close the mobile menu and restore focus
     function closeMenu(returnFocus = false) {
         navigation?.classList.remove('active');
-        burger?.setAttribute('aria-expanded', 'false');
-        burger?.setAttribute('aria-label', 'Відкрити меню');
+        burger?.classList.remove('is-open');
+        if (menuLabel) {
+            menuLabel.textContent = 'Відкрити меню';
+        }
         if (returnFocus) {
             burger?.focus();
         }
@@ -50,10 +52,10 @@
     // Open the menu, follow links, and close it on outside interaction
     if (burger && navigation) {
         burger.addEventListener('click', () => {
-            const open = burger.getAttribute('aria-expanded') !== 'true';
+            const open = !navigation.classList.contains('active');
             navigation.classList.toggle('active', open);
-            burger.setAttribute('aria-expanded', String(open));
-            burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+            burger.classList.toggle('is-open', open);
+            menuLabel.textContent = open ? 'Закрити меню' : 'Відкрити меню';
             if (open) {
                 navigation.querySelector('a')?.focus();
             }
@@ -72,7 +74,7 @@
         });
 
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+            if (event.key === 'Escape' && navigation.classList.contains('active')) {
                 closeMenu(true);
             }
         });
@@ -124,7 +126,6 @@
                 button.disabled = maximum <= 2 || (button.dataset.direction === '-1'
                     ? track.scrollLeft <= 2
                     : track.scrollLeft >= maximum - 2);
-                button.setAttribute('aria-controls', track.id);
             });
         }
 
@@ -137,7 +138,7 @@
                 const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
                 track.scrollBy({
                     left: Number(button.dataset.direction) * step,
-                    behavior: reducedMotion.matches ? 'instant' : 'smooth',
+                    behavior: 'smooth',
                 });
             });
         });
@@ -155,7 +156,7 @@
             const left = event.key === 'Home' ? 0 : event.key === 'End'
                 ? track.scrollWidth - track.clientWidth
                 : track.scrollLeft + (event.key === 'ArrowLeft' ? -step : step);
-            track.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+            track.scrollTo({ left, behavior: 'smooth' });
         });
 
         track.addEventListener('scroll', () => {
@@ -193,7 +194,6 @@
         const status = document.getElementById('service-status');
         let index = 0;
         serviceSection.querySelectorAll('.slider-buttons [data-direction]').forEach((button) => {
-            button.setAttribute('aria-controls', slides.map((slide) => slide.id).join(' '));
             button.addEventListener('click', () => {
                 index = (index + Number(button.dataset.direction) + slides.length) % slides.length;
                 slides.forEach((slide, position) => { slide.hidden = position !== index; });

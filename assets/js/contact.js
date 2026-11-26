@@ -4,6 +4,7 @@
     // Shared navigation elements used by the dialog
     const desktop = window.matchMedia('(min-width: 64rem)');
     const burger = document.getElementById('burger-menu');
+    const menuLabel = burger?.querySelector('.visually-hidden');
     const navigation = document.getElementById('nav-links');
 
     const dialogTriggers = new WeakMap();
@@ -83,8 +84,10 @@
 
         event.preventDefault();
         navigation?.classList.remove('active');
-        burger?.setAttribute('aria-expanded', 'false');
-        burger?.setAttribute('aria-label', 'Відкрити меню');
+        burger?.classList.remove('is-open');
+        if (menuLabel) {
+            menuLabel.textContent = 'Відкрити меню';
+        }
 
         if (dialog.id === 'contactModal') {
             dialog.dispatchEvent(new CustomEvent('contact:open', { detail: trigger.dataset }));
@@ -203,7 +206,7 @@
             } else if (field === packageField && value && field.selectedOptions[0]?.parentElement.dataset.service !== service.value) {
                 message = 'Оберіть пакет для поточного напряму.';
             }
-            field.setAttribute('aria-invalid', String(Boolean(message)));
+            field.setAttribute('data-invalid', String(Boolean(message)));
             document.getElementById(field.id + '-error').textContent = message;
             return !message;
         }
@@ -212,7 +215,7 @@
         fields.forEach((field) => {
             field.addEventListener('input', () => {
                 clearPreparedMail();
-                if (field.hasAttribute('aria-invalid')) {
+                if (field.hasAttribute('data-invalid')) {
                     validateField(field);
                 }
             });
@@ -246,7 +249,7 @@
                 }
                 clearPreparedMail();
                 [service, packageField].forEach((field) => {
-                    field.removeAttribute('aria-invalid');
+                    field.removeAttribute('data-invalid');
                     document.getElementById(field.id + '-error').textContent = '';
                 });
             }
@@ -270,7 +273,7 @@
             preparing = true;
             submit.disabled = true;
             submit.textContent = 'Готуємо лист…';
-            form.setAttribute('aria-busy', 'true');
+            form.setAttribute('data-busy', 'true');
             form.dataset.state = 'pending';
             formStatus.textContent = 'Готуємо лист для поштової програми…';
             const currentRevision = revision;
@@ -301,7 +304,7 @@
                 preparing = false;
                 submit.disabled = false;
                 submit.textContent = 'Підготувати лист';
-                form.setAttribute('aria-busy', 'false');
+                form.setAttribute('data-busy', 'false');
             }
         });
     }

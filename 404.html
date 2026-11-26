@@ -21,17 +21,17 @@
         <a class="skip-link" href="#main-content">Перейти до вмісту</a>
         <header class="header" id="main-header">
             <div class="navbar">
-                <a class="logo" href="/coursework-web-haliuk/index.html" aria-label="Дамієн — головна сторінка"><img src="/coursework-web-haliuk/assets/images/home/logo.svg" alt="" width="135" height="27"></a>
-                <nav class="nav-links" id="nav-links" aria-label="Основна навігація">
+                <a class="logo" href="/coursework-web-haliuk/index.html"><img src="/coursework-web-haliuk/assets/images/home/logo.svg" alt="Дамієн — головна сторінка" width="135" height="27"></a>
+                <nav class="nav-links" id="nav-links">
                     <a href="/coursework-web-haliuk/index.html" class="nav-btn home">Головна</a>
                     <a href="/coursework-web-haliuk/about.html" class="nav-btn about">Про мене</a>
                     <a href="/coursework-web-haliuk/portfolio.html" class="nav-btn portfolio">Портфоліо</a>
                     <a href="/coursework-web-haliuk/services.html" class="nav-btn services">Послуги</a>
-                    <button class="nav-btn mobile-contact-btn" type="button" data-dialog="contactModal" aria-haspopup="dialog">Зв’язок</button>
+                    <button class="nav-btn mobile-contact-btn" type="button" data-dialog="contactModal">Зв’язок</button>
                 </nav>
-                <button class="contact-btn" id="header-contact" aria-label="Обговорити фотозйомку" type="button" data-dialog="contactModal" aria-haspopup="dialog">Зв’язок</button>
-                <button class="burger-menu" id="burger-menu" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav-links">
-                    <span class="icon icon-menu" aria-hidden="true"></span>
+                <button class="contact-btn" id="header-contact" type="button" data-dialog="contactModal">Зв’язок</button>
+                <button class="burger-menu" id="burger-menu" type="button"><span class="visually-hidden">Відкрити меню</span>
+                    <span class="icon icon-menu"></span>
                 </button>
             </div>
         </header>
@@ -41,11 +41,11 @@
                 <h1 class="error-title">Сторінку<br>не знайдено</h1>
                 <p class="error-description">Можливо, посилання застаріло або в адресі є помилка. Поверніться на головну, щоб продовжити знайомство з моїми роботами.</p>
                 <a class="action-btn-outline error-home-btn" href="/coursework-web-haliuk/">
-                    <span class="icon icon-left" aria-hidden="true"></span>
+                    <span class="icon icon-left"></span>
                     Повернутися на головну
                 </a>
             </div>
-            <div class="error-visual" aria-hidden="true">
+            <div class="error-visual" inert>
                 <div class="error-code">
                     <span>4</span>
                     <svg class="error-lens" viewBox="0 0 160 160" width="160" height="160" fill="none" focusable="false">
@@ -71,8 +71,8 @@
                         <div class="footer-call-to-action">
                             <div class="footer-cta-row">
                                 <span class="footer-cta-text">Нумо</span>
-                                <button class="footer-cta-btn" aria-label="Обговорити фотозйомку" type="button" data-dialog="contactModal" aria-haspopup="dialog">
-                                    <span class="icon icon-arrow" aria-hidden="true"></span>
+                                <button class="footer-cta-btn" type="button" data-dialog="contactModal"><span class="visually-hidden">Обговорити фотозйомку</span>
+                                    <span class="icon icon-arrow"></span>
                                 </button>
                             </div>
                             <span class="footer-cta-text">Співпрацюймо</span>
@@ -117,14 +117,14 @@
                     <span class="footer-bottom-link">Конфіденційність</span>
                 </div>
                 <div class="footer-socials">
-                    <a href="https://www.facebook.com/" target="_blank" class="social-btn-footer" rel="noopener noreferrer" aria-label="Facebook — головна сторінка платформи (нова вкладка)">
-                        <span class="icon icon-facebook" aria-hidden="true"></span>
+                    <a href="https://www.facebook.com/" target="_blank" class="social-btn-footer" rel="noopener noreferrer"><span class="visually-hidden">Facebook — головна сторінка платформи (нова вкладка)</span>
+                        <span class="icon icon-facebook"></span>
                     </a>
-                    <a href="https://x.com/" target="_blank" class="social-btn-footer" rel="noopener noreferrer" aria-label="X — головна сторінка платформи (нова вкладка)">
-                        <span class="icon icon-twitter" aria-hidden="true"></span>
+                    <a href="https://x.com/" target="_blank" class="social-btn-footer" rel="noopener noreferrer"><span class="visually-hidden">X — головна сторінка платформи (нова вкладка)</span>
+                        <span class="icon icon-twitter"></span>
                     </a>
-                    <a href="https://www.linkedin.com/" target="_blank" class="social-btn-footer" rel="noopener noreferrer" aria-label="LinkedIn — головна сторінка платформи (нова вкладка)">
-                        <span class="icon icon-linkedin" aria-hidden="true"></span>
+                    <a href="https://www.linkedin.com/" target="_blank" class="social-btn-footer" rel="noopener noreferrer"><span class="visually-hidden">LinkedIn — головна сторінка платформи (нова вкладка)</span>
+                        <span class="icon icon-linkedin"></span>
                     </a>
                 </div>
                 <div class="footer-bottom-right">
@@ -132,23 +132,23 @@
                 </div>
             </div>
         </footer>
-        <dialog class="dialog" id="contactModal" aria-labelledby="contact-title" aria-describedby="contact-help">
-            <button class="close-btn" type="button" data-close-dialog aria-label="Закрити форму">×</button>
+        <dialog class="dialog" id="contactModal">
+            <button class="close-btn" type="button" data-close-dialog><span inert>×</span><span class="visually-hidden">Закрити форму</span></button>
             <h2 class="dialog-title" id="contact-title">Обговорімо вашу зйомку</h2>
             <form class="contact-form" id="contactForm" method="dialog" novalidate>
                 <div class="form-field">
                     <label for="contact-name">Ваше ім’я (обов’язково)</label>
-                    <input class="modal-input" id="contact-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required minlength="2" maxlength="80" aria-describedby="contact-name-error" autofocus>
+                    <input class="modal-input" id="contact-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required minlength="2" maxlength="80" autofocus>
                     <span class="field-error" id="contact-name-error"></span>
                 </div>
                 <div class="form-field">
                     <label for="contact-email">Електронна пошта (обов’язково)</label>
-                    <input class="modal-input" id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required maxlength="254" aria-describedby="contact-email-error">
+                    <input class="modal-input" id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required maxlength="254">
                     <span class="field-error" id="contact-email-error"></span>
                 </div>
                 <div class="form-field">
                     <label for="contact-service">Напрям зйомки</label>
-                    <select class="modal-input" id="contact-service" name="service" autocomplete="off" aria-describedby="contact-service-error">
+                    <select class="modal-input" id="contact-service" name="service" autocomplete="off">
                         <option value="">Допоможіть обрати напрям</option>
                         <option value="Портретна зйомка">Портретна зйомка</option>
                         <option value="Зйомка подій">Зйомка подій</option>
@@ -158,7 +158,7 @@
                 </div>
                 <div class="form-field">
                     <label for="contact-package">Пакет</label>
-                    <select class="modal-input" id="contact-package" name="package" autocomplete="off" aria-describedby="package-status contact-package-error" disabled>
+                    <select class="modal-input" id="contact-package" name="package" autocomplete="off" disabled>
                         <option value="">Завантажуємо пакети…</option>
                     </select>
                     <p class="form-help" id="package-status" role="status">Завантажуємо пакети зйомки…</p>
@@ -167,13 +167,13 @@
                 </div>
                 <div class="form-field">
                     <label for="contact-message">Розкажіть про вашу ідею (обов’язково)</label>
-                    <textarea class="modal-textarea" id="contact-message" name="body" autocomplete="off" enterkeyhint="enter" required minlength="10" maxlength="2000" aria-describedby="contact-message-help contact-message-error"></textarea>
+                    <textarea class="modal-textarea" id="contact-message" name="body" autocomplete="off" enterkeyhint="enter" required minlength="10" maxlength="2000"></textarea>
                     <span class="form-help" id="contact-message-help">Від 10 до 2000 символів.</span>
                     <span class="field-error" id="contact-message-error"></span>
                 </div>
                 <p class="form-help" id="contact-help">Підготуйте звернення й надішліть його зі своєї поштової програми. Цей сайт не надсилає лист автоматично. Чернетка зберігається лише на цій відкритій сторінці.</p>
                 <button class="action-btn-outline" type="submit">Підготувати лист</button>
-                <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+                <p class="form-status" id="form-status" role="status"></p>
                 <a class="form-mail-link" id="prepared-mail" hidden>Відкрити поштову програму</a>
             </form>
         </dialog>

@@ -19,16 +19,13 @@
     }
 
     function icon(name) {
-        const node = element('span', 'icon icon-' + name);
-        node.setAttribute('aria-hidden', 'true');
-        return node;
+        return element('span', 'icon icon-' + name);
     }
 
     // Create a package card from a JSON object
     function packageCard(item, service) {
         const article = element('article', 'service-package');
         article.id = item.id;
-        article.setAttribute('aria-labelledby', item.id + '-heading');
         const summary = element('div', 'service-package-summary');
         const heading = element('h3', '', item.name);
         heading.id = item.id + '-heading';
@@ -39,9 +36,7 @@
         button.dataset.dialog = 'contactModal';
         button.dataset.service = service;
         button.dataset.package = item.name;
-        button.setAttribute('aria-label', 'Записатися: ' + item.name);
-        button.setAttribute('aria-haspopup', 'dialog');
-        button.append(icon('arrow'));
+        button.append(element('span', 'visually-hidden', ': ' + item.name), icon('arrow'));
         row.append(price, button);
         summary.append(heading, row);
         const features = element('ul', 'service-features');
@@ -66,7 +61,6 @@
             ? 'Не вдалося завантажити пакети зйомки. Перевірте з’єднання та спробуйте ще раз.'
             : 'Завантажуємо пакети зйомки…';
         packageLists.forEach((list) => {
-            list.setAttribute('aria-busy', String(status === 'loading'));
             if (status !== 'success') {
                 return;
             }
@@ -113,7 +107,6 @@
             index = Math.max(0, Math.min(next, slides.length - 1));
             slides.forEach((slide, position) => {
                 slide.hidden = position !== index;
-                slide.setAttribute('aria-label', `${position + 1} із ${slides.length}`);
             });
             controls.forEach((button) => {
                 button.disabled = slides.length < 2 || (button.dataset.slideStep === '-1'

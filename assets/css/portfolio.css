@@ -109,6 +109,7 @@
 .portfolio-brand-logo {
     --brand-row: 0;
     --brand-width: 251.4286px;
+    position: relative;
     display: block;
     width: calc(var(--brand-width) * var(--brand-scale));
     height: calc(50px * var(--brand-scale));
@@ -247,7 +248,7 @@
     gap: 1.875rem;
 }
 
-.faq-toggle[aria-expanded="true"] > .icon {
+.faq-toggle.is-expanded > .icon {
     transform: rotate(180deg);
 }
 
@@ -583,42 +584,40 @@ html:not(.js) .portfolio-page .testimonials-cards-container {
     }
 }
 
-/* Logo motion when animations are enabled */
-@media (prefers-reduced-motion: no-preference) {
-    .js .portfolio-brand-track[data-loop-ready] {
-        animation: portfolio-brands-scroll 40s linear -12s infinite;
-    }
-
-    .js .brand-copy {
-        display: flex;
-    }
-
-    .js .brands-heading-static {
-        display: none;
-    }
-
-    .js .brand-motion-toggle {
-        display: inline;
-    }
-
-    .js .brands-manual .portfolio-brand-track[data-loop-ready] {
-        animation: none;
-    }
-
-    .js .brands-manual .brand-copy {
-        display: none;
-    }
-
-    .portfolio-brands:hover .portfolio-brand-track,
-    .portfolio-brand-viewport:focus-within .portfolio-brand-track,
-    .js .brands-paused .portfolio-brand-track[data-loop-ready],
-    .js .brands-offscreen .portfolio-brand-track[data-loop-ready],
-    .js .brands-background .portfolio-brand-track[data-loop-ready] {
-        animation-play-state: paused;
-    }
+/* Logo strip animation */
+.js .portfolio-brand-track[data-loop-ready] {
+    animation: portfolio-brands-scroll 40s linear -12s infinite;
 }
 
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+.js .brand-copy {
+    display: flex;
+}
+
+.js .brands-heading-static {
+    display: none;
+}
+
+.js .brand-motion-toggle {
+    display: inline;
+}
+
+.js .brands-manual .portfolio-brand-track[data-loop-ready] {
+    animation: none;
+}
+
+.js .brands-manual .brand-copy {
+    display: none;
+}
+
+.portfolio-brands:hover .portfolio-brand-track,
+.portfolio-brand-viewport:focus-within .portfolio-brand-track,
+.js .brands-paused .portfolio-brand-track[data-loop-ready],
+.js .brands-offscreen .portfolio-brand-track[data-loop-ready],
+.js .brands-background .portfolio-brand-track[data-loop-ready] {
+    animation-play-state: paused;
+}
+
+@media (min-width: 64rem) {
     .js .portfolio-brand-track[data-loop-ready] {
         animation: none;
     }

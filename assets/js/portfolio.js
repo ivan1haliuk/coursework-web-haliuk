@@ -4,13 +4,13 @@
     // Expand questions and navigate with the keyboard
     const questions = [...document.querySelectorAll('[data-faq-question]')];
     function expandQuestion(question, expanded) {
-        question.setAttribute('aria-expanded', String(expanded));
-        document.getElementById(question.getAttribute('aria-controls')).hidden = !expanded;
+        question.classList.toggle('is-expanded', expanded);
+        document.getElementById(question.dataset.faqQuestion).hidden = !expanded;
     }
     questions.forEach((question, index) => {
         expandQuestion(question, index === 0);
         question.addEventListener('click', () => {
-            const open = question.getAttribute('aria-expanded') !== 'true';
+            const open = !question.classList.contains('is-expanded');
             questions.forEach((other) => expandQuestion(other, other === question && open));
         });
         question.addEventListener('keydown', (event) => {
@@ -33,22 +33,20 @@
     const brandToggle = brandSection.querySelector('.brand-motion-toggle');
 
     const wideBrands = window.matchMedia('(min-width: 64rem)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Position logos based on screen width
     function alignBrands() {
-        const manual = reducedMotion.matches || !brandTrack.hasAttribute('data-loop-ready');
+        const manual = !brandTrack.hasAttribute('data-loop-ready');
         brandViewport.scrollLeft = wideBrands.matches || !manual ? 0
             : Math.max(0, (brandList.offsetWidth - 20 - brandViewport.clientWidth) / 2);
         brandViewport.tabIndex = wideBrands.matches ? -1 : 0;
     }
     wideBrands.addEventListener('change', alignBrands);
-    reducedMotion.addEventListener('change', alignBrands);
     new ResizeObserver(alignBrands).observe(brandViewport);
 
     // Pause and resume logo motion
     function pauseBrands(paused) {
-        brandToggle.setAttribute('aria-pressed', String(paused));
-        brandToggle.setAttribute('aria-label', paused ? 'Продовжити рух логотипів' : 'Призупинити рух логотипів');
+        brandToggle.querySelector('.visually-hidden').textContent = paused
+            ? 'Продовжити рух логотипів' : 'Призупинити рух логотипів';
         brandSection.classList.toggle('brands-paused', paused);
         if (!paused) {
             brandSection.classList.remove('brands-manual');
@@ -65,7 +63,7 @@
         brandViewport.scrollLeft = position;
     }
     brandToggle.addEventListener('click', () => {
-        pauseBrands(brandToggle.getAttribute('aria-pressed') !== 'true');
+        pauseBrands(!brandSection.classList.contains('brands-paused'));
     });
     brandViewport.addEventListener('pointerdown', () => {
         if (!wideBrands.matches) {

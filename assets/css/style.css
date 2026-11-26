@@ -7,6 +7,7 @@
 
 html {
     scroll-padding-top: 8rem;
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -298,7 +299,7 @@ img {
     display: flex;
 }
 
-.burger-menu[aria-expanded="true"] {
+.burger-menu.is-open {
     background: var(--bg-btn-contact);
 }
 
@@ -1911,19 +1912,6 @@ img {
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    html {
-        scroll-behavior: smooth;
-    }
-}
-
-/* Reduced motion based on user preferences */
-@media (prefers-reduced-motion: reduce) {
-    .marquee-content {
-        animation: none;
-    }
-}
-
 /* Photography category strip animation */
 @keyframes marquee {
     to {
@@ -2011,8 +1999,8 @@ body.dialog-open {
     resize: vertical;
 }
 
-.modal-input[aria-invalid="true"],
-.modal-textarea[aria-invalid="true"] {
+.modal-input[data-invalid="true"],
+.modal-textarea[data-invalid="true"] {
     border-color: #f6a2a2;
 }
 
@@ -2047,7 +2035,7 @@ body.dialog-open {
     color: #f6a2a2;
 }
 
-.contact-form[aria-busy="true"] {
+.contact-form[data-busy="true"] {
     cursor: progress;
 }
 
